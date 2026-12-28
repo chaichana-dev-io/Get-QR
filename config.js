@@ -2,7 +2,7 @@
 // ใส่ค่าจาก Supabase > Project Settings > API เพื่อใช้งานจริง
 // ใช้ได้เฉพาะ publishable / anon key เท่านั้น ห้ามใส่ secret หรือ service_role key
 window.APP_CONFIG = {
-  appName: "ShortQR Studio",
+  appName: "ระบบสารสนเทศ",
   supabaseUrl: "https://ivpmatulbrbevbckzjhu.supabase.co",
   supabaseKey: "sb_publishable_mk2sx8wpQU2k32Pb_8lJ5g_HYM5kUWo",
 };

@@ -26,7 +26,7 @@
   }
 
   function resolveDemo() {
-    const db = JSON.parse(localStorage.getItem("shortqr-demo") || "{}");
+    const db = JSON.parse(localStorage.getItem("shortqr-demo-2") || "{}");
     const link = (db.links || []).find((l) => l.code === code);
     if (!link) return { status: "not_found" };
     if (!link.active) return { status: "inactive" };
@@ -34,7 +34,7 @@
     if (link.expires_at && link.expires_at < today) return { status: "expired" };
     link.click_count++;
     db.clicks.unshift({ id: Date.now(), link_id: link.id, device, referrer, clicked_at: new Date().toISOString() });
-    localStorage.setItem("shortqr-demo", JSON.stringify(db));
+    localStorage.setItem("shortqr-demo-2", JSON.stringify(db));
     return { status: "ok", url: link.url };
   }
 

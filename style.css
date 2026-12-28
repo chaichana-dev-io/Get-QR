@@ -18,14 +18,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .shell { display: grid; grid-template-columns: 252px minmax(0, 1fr); min-height: 100vh; }
 .side { background: var(--side); color: #cdd3ea; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
-.logo { display: flex; align-items: center; gap: 10px; height: 64px; padding: 0 20px; color: #fff; font-weight: 600; font-size: 16px; border-bottom: 1px solid #ffffff14; }
-.logo span { width: 32px; height: 32px; border-radius: 8px; background: var(--brand); display: grid; place-items: center; }
+.logo { display: grid; gap: 8px; justify-items: center; padding: 14px 16px; color: #fff; font-weight: 600; border-bottom: 1px solid #ffffff14; }
+.logo img { width: 100%; height: auto; background: #fff; border-radius: 10px; padding: 6px; }
+.login-logo { width: 100%; height: auto; justify-self: center; background: #fff; border-radius: 10px; }
 svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .side nav { padding: 14px 12px; display: grid; gap: 4px; }
 .side nav button { display: flex; align-items: center; gap: 11px; padding: 9px 12px; border: 0; border-radius: 8px; background: none; cursor: pointer; text-align: left; white-space: nowrap; }
 .side nav button:hover { background: #ffffff12; }
 .side nav button[aria-current] { background: var(--brand); color: #fff; font-weight: 500; }
-.side footer { margin-top: auto; padding: 14px 16px; border-top: 1px solid #ffffff14; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.side footer { flex-wrap: wrap; margin-top: auto; padding: 14px 16px; border-top: 1px solid #ffffff14; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .side footer .btn { background: #ffffff14; border-color: #ffffff2b; color: #fff; }
 
 .top { position: sticky; top: 0; z-index: 2; background: var(--card); border-bottom: 1px solid var(--line); min-height: 64px; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -70,6 +71,12 @@ td.name { font-weight: 600; max-width: 200px; overflow: hidden; text-overflow: e
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 .st-on { color: var(--ok); } .st-expired { color: var(--bad); } .st-off { color: var(--muted); }
 td .row { gap: 5px; flex-wrap: nowrap; }
+.perm th, .perm td { white-space: normal; padding: 11px 8px; font-size: 14px; }
+.perm thead th, .perm tr:first-child th { background: var(--field); color: var(--text); font-weight: 600; }
+.perm td { white-space: nowrap; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.perm th[scope=row] { color: var(--text); }
+.notes { margin: 16px 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; }
 .empty { text-align: center; color: var(--muted); padding: 28px; }
 
 .chart { width: 100%; height: auto; display: block; }
@@ -93,7 +100,7 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
 @media (max-width: 800px) {
   .shell { display: block; }
   .side { position: static; height: auto; }
-  .logo { height: 54px; }
+  .logo { grid-template-columns: auto 1fr; align-items: center; justify-items: start; padding: 8px 16px; } .logo img { width: 150px; }
   .side nav { display: flex; overflow-x: auto; padding: 8px 12px; }
   .side footer { padding: 8px 16px; }
   .top { padding: 10px 16px; } main { padding: 16px; }
