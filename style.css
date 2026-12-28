@@ -111,3 +111,7 @@ dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
   #qr-preview, #qr-preview * { visibility: visible; }
   #qr-preview { position: fixed; inset: 0; border: 0; background: #fff; color: #000; }
 }
+.logo-pick { display: grid; gap: 6px; font-size: 13px; }
+.logo-pick img { width: 56px; height: 56px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.logo-pick label { position: relative; cursor: pointer; }
+.logo-pick label:focus-within { outline: 2px solid #6d28d9; outline-offset: 2px; }

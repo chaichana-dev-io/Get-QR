@@ -175,8 +175,9 @@ const views = {
       <label>รูปแบบกรอบ<select data-o="frame">${opt("round", "กรอบมุมโค้ง")}${opt("square", "กรอบเหลี่ยม")}${opt("none", "ไม่มีกรอบ")}</select></label>
       <label>สี QR Code<input type="color" data-o="color" value="${esc(q.color)}"></label><label>สีพื้นหลัง<input type="color" data-o="bg" value="${esc(q.bg)}"></label></div>
       <label><span>ขนาด (px): <span id="qr-size">${q.size}</span></span><input type="range" min="160" max="800" step="20" data-o="size" value="${q.size}"></label>
-      <label>โลโก้ตรงกลาง (PNG / JPG / SVG)<input type="file" id="qr-logo" accept="image/png,image/jpeg,image/svg+xml"></label>
-      ${q.logo ? '<div class="row"><button class="btn small" data-act="qr-nologo">ลบโลโก้</button></div>' : ""}
+      <div class="logo-pick"><span>รูปตรงกลาง QR (PNG / JPG / WebP / SVG)</span><div class="row">${q.logo ? `<img src="${esc(q.logo)}" alt="รูปที่ใส่ไว้">` : ""}
+      <label class="btn small">${q.logo ? "เปลี่ยนรูป" : "เลือกรูป"}<input class="sr" type="file" id="qr-logo" accept="image/*"></label>
+      ${q.logo ? '<button class="btn small" data-act="qr-nologo">ลบรูป</button><b>✅ ใส่รูปแล้ว</b>' : '<span class="muted">ยังไม่ได้ใส่รูป</span>'}</div></div>
       <p class="error" id="qr-error" role="alert"></p>
       <div class="row"><button class="btn primary" data-act="qr-save">บันทึก QR Code</button><button class="btn" data-act="qr-png">ดาวน์โหลด PNG</button><button class="btn" data-act="qr-svg">ดาวน์โหลด SVG</button><button class="btn" data-act="qr-print">พิมพ์</button></div></section>
       <section class="card"><div class="head"><h2>ตัวอย่าง QR Code</h2></div><div class="preview" id="qr-preview"></div></section></div>
@@ -380,7 +381,8 @@ document.addEventListener("input", (e) => {
 });
 document.addEventListener("change", async (e) => {
   if (e.target.id !== "qr-logo" || !e.target.files[0]) return;
-  try { qrDraft.logo = await readLogo(e.target.files[0]); render(); } catch (err) { toast(errorText(err)); }
+  try { qrDraft.logo = await readLogo(e.target.files[0]); render(); toast("ใส่รูปกลาง QR แล้ว"); }
+  catch { e.target.value = ""; toast("เปิดไฟล์นี้ไม่ได้ กรุณาใช้ PNG, JPG, WebP หรือ SVG"); }
 });
 
 const submits = {
